@@ -1,8 +1,8 @@
 class Jurascii < Formula
   desc "Prehistoric world for your terminal, like asciiquarium but with dinosaurs"
   homepage "https://github.com/mas242/jurascii"
-  url "https://registry.npmjs.org/jurascii/-/jurascii-1.0.3.tgz"
-  sha256 "04fba4f053ed6572a05d4bca60e3382987f99a3f55061a0948d26b36dec1697b"
+  url "https://registry.npmjs.org/jurascii/-/jurascii-1.0.4.tgz"
+  sha256 "cc991561fffa53c67288ba5165a4b2d4083c29430d24e153686509d14a6583d9"
   license "MIT"
 
   depends_on "node"

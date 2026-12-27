@@ -1,0 +1,37 @@
+name: Test
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - name: Find Homebrew on Linux
+        if: runner.os == 'Linux'
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - name: Install the way a user would
+        run: |
+          brew update
+          brew install mas242/tap/jurascii
+      - name: Check the formula
+        run: |
+          brew test mas242/tap/jurascii
+          brew audit --strict mas242/tap/jurascii
+      - name: Play it in a real terminal for a few seconds
+        run: |
+          app="$(brew --prefix)/bin/jurascii"
+          export TERM=xterm-256color
+          if [ "$RUNNER_OS" = macOS ]; then
+            (sleep 4; printf q; sleep 1) | script -q out.txt "$app" > /dev/null
+          else
+            (sleep 4; printf q; sleep 1) | script -qec "$app" out.txt > /dev/null
+          fi
+          grep -aq Andelin out.txt
+          grep -aq '~~~' out.txt

@@ -24,14 +24,14 @@ jobs:
         run: |
           brew test mas242/tap/jurascii
           brew audit --strict mas242/tap/jurascii
-      - name: Play it in a real terminal for a few seconds
+      - name: Play it in a real terminal until the gates open
         run: |
           app="$(brew --prefix)/bin/jurascii"
           export TERM=xterm-256color
           if [ "$RUNNER_OS" = macOS ]; then
-            (sleep 4; printf q; sleep 1) | script -q out.txt "$app" > /dev/null
+            (sleep 8; printf q; sleep 1) | script -q out.txt "$app" > /dev/null
           else
-            (sleep 4; printf q; sleep 1) | script -qec "$app" out.txt > /dev/null
+            (sleep 8; printf q; sleep 1) | script -qec "$app" out.txt > /dev/null
           fi
-          grep -aq Andelin out.txt
-          grep -aq '~~~' out.txt
+          grep -aq Andelin out.txt && echo "intro played" || { echo "no intro"; head -c 600 out.txt | cat -v; exit 1; }
+          grep -aq "~~~" out.txt && echo "world appeared" || { echo "no world"; tail -c 600 out.txt | cat -v; exit 1; }

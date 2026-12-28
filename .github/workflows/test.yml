@@ -10,6 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest]
+        app: [jurascii, pokeascii]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -19,14 +20,14 @@ jobs:
       - name: Install the way a user would
         run: |
           brew update
-          brew install mas242/tap/jurascii
+          brew install mas242/tap/${{ matrix.app }}
       - name: Check the formula
         run: |
-          brew test mas242/tap/jurascii
-          brew audit --strict mas242/tap/jurascii
-      - name: Play it in a real terminal until the gates open
+          brew test mas242/tap/${{ matrix.app }}
+          brew audit --strict mas242/tap/${{ matrix.app }}
+      - name: Play it in a real terminal until the intro opens
         run: |
-          app="$(brew --prefix)/bin/jurascii"
+          app="$(brew --prefix)/bin/${{ matrix.app }}"
           export TERM=xterm-256color
           if [ "$RUNNER_OS" = macOS ]; then
             (sleep 8; printf q; sleep 1) | script -q out.txt "$app" > /dev/null
